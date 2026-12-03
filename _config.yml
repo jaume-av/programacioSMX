@@ -27,3 +27,7 @@ callouts:
   warning:
     title: Warning
     color: red
+
+# Les còpies de treball no formen part del lloc publicat.
+exclude:
+  - tmp/
