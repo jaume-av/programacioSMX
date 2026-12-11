@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>While pas a pas</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+        pre { background: #edf2f7; padding: 1rem; }
+        button { font: inherit; padding: .4rem .8rem; }
+        table { width: 100%; border-collapse: collapse; }
+        caption { text-align: left; font-weight: bold; margin-bottom: .5rem; }
+        th, td { border: 1px solid #aeb8c2; padding: .5rem; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Comptar de l’1 al 10 amb while</h1>
+    <p>Cada clic comprova la condició i executa una volta del bucle si és certa.</p>
+
+    <pre><code>num = 1
+
+while num &lt;= 10:
+    print(num)
+    num = num + 1</code></pre>
+
+    <button id="pas" type="button">Pas següent</button>
+    <button id="reinicia" type="button">Reinicia</button>
+    <p id="estat" role="status">Valor inicial de num: 1.</p>
+
+    <table>
+        <caption>Seguiment del bucle</caption>
+        <thead>
+            <tr>
+                <th>num abans</th>
+                <th>Condició</th>
+                <th>Eixida de print()</th>
+                <th>num després</th>
+            </tr>
+        </thead>
+        <tbody id="seguiment"></tbody>
+    </table>
+
+    <script>
+        let num = 1;
+
+        const pas = document.getElementById("pas");
+        const reinicia = document.getElementById("reinicia");
+        const estat = document.getElementById("estat");
+        const seguiment = document.getElementById("seguiment");
+
+        pas.addEventListener("click", function () {
+            const fila = seguiment.insertRow();
+            fila.insertCell().textContent = num;
+
+            if (num <= 10) {
+                fila.insertCell().textContent = num + " <= 10 → certa";
+                fila.insertCell().textContent = num;
+                num = num + 1;
+                fila.insertCell().textContent = num;
+                estat.textContent = "Ara num val " + num + ". Torna a comprovar la condició.";
+            } else {
+                fila.insertCell().textContent = num + " <= 10 → falsa";
+                fila.insertCell().textContent = "—";
+                fila.insertCell().textContent = num;
+                estat.textContent = "El bucle ha acabat.";
+                pas.disabled = true;
+            }
+        });
+
+        reinicia.addEventListener("click", function () {
+            num = 1;
+            seguiment.replaceChildren();
+            estat.textContent = "Valor inicial de num: 1.";
+            pas.disabled = false;
+        });
+    </script>
+</body>
+</html>
